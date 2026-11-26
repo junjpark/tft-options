@@ -16,6 +16,5 @@
   "shop_name":    {"box": [453, 1046, 190, 34], "n": 5, "dx": 203.75},
   "item_bench":   {"box": [10, 255, 46, 46], "n": 10, "dy": 53.5},
   "trait_row":    {"box": [62, 257, 232, 50], "n": 8, "dy": 53.5},
-  "my_hp":        {"box": [1600, 590, 46, 32]},
-  "scoreboard":   {"box": [1490, 165, 246, 640], "_note": "rows reorder by HP and my row is taller, so rows are found inside this box at runtime, not fixed"}
+  "scoreboard":   {"box": [1490, 165, 246, 640], "_note": "rows reorder by HP and my row (taller, HP outside the row) moves too, so all rows incl. mine are found inside this box at runtime, not fixed"}
 }

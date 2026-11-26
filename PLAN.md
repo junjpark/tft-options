@@ -134,8 +134,12 @@ field, with failures written out.
 **Done when:** event F1 on the test game beats the rule-based diff baseline.
 
 ### Phase 6 — Strength model (learn: Bradley-Terry, logistic regression, calibration)
-- Item-on-unit ratings computed myself from `tft-match-v1` data (no scraping third-party
-  sites); treat as relative, since final-board data favours winning boards.
+- Item-on-unit ratings: start from published stats (tactics.tools, MetaTFT), entered by hand
+  or via an export the site offers, with patch and rank filter recorded in config. Bots
+  hitting their pages are what their terms usually forbid, not using the numbers. Later,
+  compute my own from `tft-match-v1` and compare (one request per match; the dev key allows
+  100 per 2 min, so ~3,000 matches an hour at most). Either way treat them as relative: final-board data
+  favours winning boards.
 - Board-value features: units, stars, item ratings, level, gold bracket, HP, streak.
 - Fit feature weights to round outcomes read off the scoreboard (who lost HP).
 
@@ -143,10 +147,24 @@ field, with failures written out.
 
 ### Phase 7 — Shop simulator and options engine (learn: Monte Carlo, real options)
 - Shop simulator that draws slot by slot without replacement from the real pool.
+- The pool changes between draws, and the simulator must track it:
+  - **Within one shop:** 5 slots drawn without replacement.
+  - **Across rerolls:** unbought cards go back into the pool, bought ones leave. So a
+    roll-down is close to sampling *with* replacement, minus what I buy.
+  - **Selling** puts copies back: 1 for a 1★, 3 for a 2★, 9 for a 3★. A contested unit
+    gets easier to hit the moment someone sells it.
+  - Units sitting in other players' shops are out of the pool (unobservable; small error).
+  - Scouting fixes copies-out once per round. Sells by others between scouting passes are
+    missed until the next pass, while my own buys and sells are known from the event log.
 - Validate it against real shop sequences from Phase 3 (distribution test).
+- HP-loss baseline: damage = stage base + per surviving enemy unit. Starting numbers (Set 11
+  rules, unverified for Set 18): stage base 2 / 5 / 8 / 10 / 12 / 17 for stages 2–7.
+  Check and refit against my recordings: every lost fight gives (stage, survivors, HP lost),
+  for me and for every opponent's HP drop on the scoreboard.
 - Engine: each round choose hold / level / roll. Payoff = expected placement.
-  Cost of waiting = expected HP loss from the strength model. Hit odds = simulator given
-  exact copies out. Solve with forward simulation + Longstaff–Schwartz regression.
+  Cost of waiting = P(lose) from the strength model × HP-loss baseline. Hit odds =
+  simulator given exact copies out. First a one-round lookahead baseline, then forward
+  simulation + Longstaff–Schwartz regression; it has to beat the baseline to earn its keep.
 - Charts: roll / don't-roll boundaries vs copies out, level, gold.
 
 The simulator needs no vision, so it can be built any time (good for breaks from labelling).
