@@ -1,0 +1,21 @@
+{
+  "_size": [1736, 1080],
+  "_note": "Pixel boxes [x, y, w, h] in the game area scaled to _size. Repeated boxes: n copies stepped by dx/dy. Measured on trialrecording2 @ 900s.",
+  "stage":        {"box": [668, 3, 48, 24]},
+  "stage_track":  {"box": [740, 2, 260, 28]},
+  "timer":        {"box": [1042, 3, 34, 24]},
+  "level":        {"box": [244, 886, 68, 28]},
+  "xp":           {"box": [362, 886, 52, 28]},
+  "shop_odds":    {"box": [452, 886, 292, 28]},
+  "gold":         {"box": [920, 884, 42, 32]},
+  "streak":       {"box": [1002, 880, 78, 36]},
+  "board_count":  {"box": [1402, 890, 66, 32]},
+  "buy_xp":       {"box": [248, 935, 188, 63]},
+  "reroll":       {"box": [248, 1015, 188, 63]},
+  "shop_card":    {"box": [453, 932, 190, 148], "n": 5, "dx": 203.75},
+  "shop_name":    {"box": [453, 1046, 190, 34], "n": 5, "dx": 203.75},
+  "item_bench":   {"box": [10, 255, 46, 46], "n": 10, "dy": 53.5},
+  "trait_row":    {"box": [62, 257, 232, 50], "n": 8, "dy": 53.5},
+  "my_hp":        {"box": [1600, 590, 46, 32]},
+  "scoreboard":   {"box": [1490, 165, 246, 640], "_note": "rows reorder by HP and my row is taller, so rows are found inside this box at runtime, not fixed"}
+}

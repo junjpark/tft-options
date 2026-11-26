@@ -1,0 +1,7 @@
+{
+  "_note": "Set 18 (Enchanted Wilds). Pool sizes and shop odds to be added in Phase 7.",
+  "two_slot_units": {
+    "_note": "Known so far; may be incomplete. The '2' diamond on the shop card is the source of truth.",
+    "units": ["Elder Dragon", "Lux"]
+  }
+}
